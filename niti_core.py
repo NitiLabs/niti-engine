@@ -153,7 +153,7 @@ def run_simulation(
                 del entity_dict[k]
 
     run_trace = trace_config.enabled if trace_config is not None else False
-    sim = Simulation(situation=situation, tax_benefit_system=system, trace=run_trace)
+    sim = Simulation(situation=situation, trace=run_trace)
 
     for var_name, period, val in overrides:
         sim.set_input(var_name, period, val)
@@ -275,7 +275,7 @@ def warmup_simulation_year(year: int) -> None:
         'households': {'h': {'members': ['p'], 'state_code': {year_str: 'CA'}, 'county_fips': {year_str: '06085'}}},
     }
 
-    sim = Simulation(situation=warmup_situation, tax_benefit_system=system)
+    sim = Simulation(situation=warmup_situation)
 
     for var_name in _WARMUP_VARIABLES:
         if var_name in system.variables:
