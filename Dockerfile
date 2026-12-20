@@ -13,7 +13,26 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt \
+    # Strip heavy transitive dependencies of policyengine-us/core that are never
+    # used by niti-engine at runtime (charting, PyTables/HDF5, pytest, etc.)
+    && pip uninstall -y \
+        plotly \
+        tables \
+        blosc2 \
+        ndindex \
+        msgpack \
+        py-cpuinfo \
+        hf-xet \
+        pytest \
+        pluggy \
+        iniconfig \
+        rich \
+        markdown-it-py \
+        mdurl \
+        openpyxl \
+        et-xmlfile \
+        pip
 
 # Copy application code
 COPY . .
