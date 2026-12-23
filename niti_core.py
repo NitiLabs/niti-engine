@@ -9,7 +9,6 @@ from typing import Optional
 
 # ── PolicyEngine imports (isolated here) ─────────────────────────────────
 from policyengine_us import Simulation
-import policyengine_us.system as _pe_system_mod
 
 import niti_reforms  # noqa: F401  – registers custom ACA variable globally
 from policyengine_us.system import system
@@ -48,14 +47,6 @@ if _county_var:
     for formula in _county_var.formulas.values():
         if "load_county_fips_dataset" in formula.__globals__:
             formula.__globals__["load_county_fips_dataset"] = _lazy_load_county_fips_dataset
-
-
-# 2. Pre-apply unconditional MI surtax reform once on `system` (PolicyEngine/policyengine-us#11106)
-# and disable structural reform checks on Simulation.__init__ (we don't use reforms).
-if "mi_surtax" not in system.variables:
-    _mi_surtax_reform.apply(system)
-
-_pe_system_mod.create_structural_reforms_from_parameters = lambda parameters, start_instant: None
 
 
 # ── Public data structures ───────────────────────────────────────────────
